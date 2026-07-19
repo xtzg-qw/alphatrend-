@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:14-alpine
+    container_name: alphatrend-pg
+    restart: always
+    environment:
+      POSTGRES_USER: alphatrend
+      POSTGRES_PASSWORD: alphatrend123
+      POSTGRES_DB: alphatrend
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      alpha-net:
+
+  clickhouse:
+    image: clickhouse/clickhouse-server:23.8-alpine
+    container_name: alphatrend-ch
+    restart: always
+    ports:
+      - "8123:8123"   # HTTP 端口（和你settings里的一致）
+      - "9000:9000"   # 原生TCP端口（备用）
+    environment:
+      CLICKHOUSE_DB: alphatrend
+    volumes:
+      - ch_data:/var/lib/clickhouse
+    networks:
+      alpha-net:
+
+  redis:
+    image: redis:7-alpine
+    container_name: alphatrend-redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      alpha-net:
+
+volumes:
+  pg_data:
+  ch_data:
+  redis_data:
+
+networks:
+  alpha-net:
+    driver: bridge

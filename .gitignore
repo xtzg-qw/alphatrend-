@@ -1,1 +1,5 @@
-\_\_pycache\_\_/\n\*.pyc\nlogs/\n.env\n.venv/
+__pycache__/
+*.pyc
+logs/
+.env
+.venv/
